@@ -5,7 +5,8 @@ importing datasets, training, evaluating and running detection, all without the 
 
 > This repository is a project showcase. The software is not distributed publicly.
 
-**Current version: 1.3** — new "letterpress" interface with day and night themes. See [release notes](#release-notes).
+**Current version: 1.7** — train for a target device: a PC, the T3 Gemstone board (TI AM67A, TIDL accelerator) or a
+Raspberry Pi, and get a ready-to-run board package. See [release notes](#release-notes).
 
 ![Detection on buoy photos, day theme](docs/detection.jpg)
 
@@ -48,6 +49,10 @@ More varied data is the next step.
 - **Models:** per-class AP50, training history, evaluation on any dataset.
 - **Detection:** works on images, folders, video and live camera. A threshold slider filters results instantly
   without re-running the model. Exports annotated images, YOLO labels and a CSV summary.
+- **Target device:** choose PC, T3 Gemstone or Raspberry Pi before training; the app suggests the model and image
+  size, locks options not yet verified on the board and, when training ends, writes a board package: an ONNX model
+  and a standalone runner that needs only numpy and onnxruntime. For T3 Gemstone the model is compiled with TI's
+  TIDL tools so the whole network runs on the C7x accelerator.
 - **PolyMark Studio link:** datasets exported from PolyMark Studio appear in Beyaz Studio on their own, already
   selected on the Training page.
 - **Interface:** an antique letterpress look: paper and ink colors, engraved typefaces, double-ruled frames. Day
@@ -59,6 +64,28 @@ More varied data is the next step.
 ![Detection page, night theme](docs/detection-night.jpg)
 
 ## Release notes
+
+### 1.7 (December 2026)
+- **Target device** on the Training page: PC, T3 Gemstone (TI AM67A) or Raspberry Pi. Model and image size are
+  suggested, and options not yet verified on the board are locked.
+- When training ends, a board package is prepared automatically; Models → **Prepare for device** does the same for
+  any box model. The package holds an ONNX model with raw outputs and a standalone runner (images, folders, camera,
+  speed test) that decodes boxes with numpy; its results match the app's own detection.
+- T3 Gemstone: the model is compiled with TIDL. The 5x5 max-pool, which TIDL does not support, is rewritten as two
+  3x3 max-pools with identical output, so the whole network runs on the C7x accelerator as a single subgraph.
+
+### 1.6 (December 2026)
+- Data augmentation section: horizontal / vertical flip, rotation, blur, noise, grayscale, mixup, copy-paste and
+  multi-scale in one place, with a preview of what training will see.
+
+### 1.5 (November 2026)
+- Advanced training options: model sizes m / l, a second network generation, extra output scales, an NMS-free
+  head, fine-tuning, early stopping and resuming a stopped run.
+- Detection: fast mode, tiled scanning, test-time augmentation and tracking. Models: mAP50-95, a suggested
+  threshold, a confusion matrix and ONNX export.
+
+### 1.4 (November 2026)
+- YOLO (Ultralytics) can be trained on the same dataset and compared with Beyaz in the same model list.
 
 ### 1.3 (November 2026)
 - Datasets sent from PolyMark Studio are picked up live: a notice appears and the new set is preselected for training.
