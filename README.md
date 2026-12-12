@@ -74,6 +74,10 @@ More varied data is the next step.
 - T3 Gemstone: the model is compiled with TIDL. The 5x5 max-pool, which TIDL does not support, is rewritten as two
   3x3 max-pools with identical output, so the whole network runs on the C7x accelerator as a single subgraph.
 
+![Training page with the target device set to T3 Gemstone](docs/training-target-device.jpg)
+
+![Models page: T3 Gemstone package ready, all layers on the C7x accelerator](docs/models-prepare-for-device.jpg)
+
 ### 1.6 (December 2026)
 - Data augmentation section: horizontal / vertical flip, rotation, blur, noise, grayscale, mixup, copy-paste and
   multi-scale in one place, with a preview of what training will see.
